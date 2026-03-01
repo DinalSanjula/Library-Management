@@ -1,0 +1,88 @@
+Library Management System - Quick Start Instructions
+
+1. Prerequisites
+   - Windows 10/11 or similar
+   - Python 3.10+ installed and on PATH
+   - (Optional but recommended) virtual environment support
+
+2. Setup
+   Open PowerShell, change to the project directory:
+
+   ```powershell
+   cd "e:\Library Management"
+   ```
+
+   Create and activate a virtual environment (optional):
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   Install required packages:
+
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. Running the application
+   You have three convenient batch scripts:
+
+   - `run_cli.bat`  — launches the interactive text-based CLI.
+   - `run_web.bat`  — starts the Flask-based web user interface.
+   - `run_demo.bat` — executes a short demo script showcasing common operations.
+   - `run_app.bat`  — menu-driven launcher allowing you to pick any of the above.
+
+   To use the menu runner:
+
+   ```powershell
+   .\run_app.bat
+   ```
+
+   Follow the on-screen prompts in the CLI or your browser (http://127.0.0.1:5000) for web UI.
+
+4. Manual CLI usage
+   If you prefer to call the CLI directly, run:
+
+   ```powershell
+   python app.py
+   ```
+
+   Then choose options: add/list books, add members, borrow/return, list loans, etc.
+
+5. Web UI
+   Launch with `run_web.bat` or:
+
+   ```powershell
+   python webapp.py
+   ```
+
+   Point your browser to http://127.0.0.1:5000 and use the forms to manage books/members.
+
+6. Demo script
+   To see a canned sequence of operations (add book, register member, borrow, list):
+
+   ```powershell
+   python demo.py
+   ```
+
+   Output will appear in the console.
+
+7. Running tests
+   Ensure pytest is installed (`pip install pytest`) then execute:
+
+   ```powershell
+   pytest -q
+   ```
+
+   All tests are located under `tests/test_service.py`.
+
+8. Persistence note
+   This example uses in-memory storage only. All data is lost on exit. To persist data, modify or extend the repository classes in `repositories.py` and supply them to `LibraryService`.
+
+9. Extending the system
+   - Add additional fields to models in `models.py`.
+   - Implement file/DB-backed repositories.
+   - Build a REST API or further web UI features using `LibraryService`.
+
+Enjoy managing your small library!

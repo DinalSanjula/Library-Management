@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Return Book</h2>
+<form method="post">
+    <div class="mb-3">
+        <label for="loan_id" class="form-label">Loan ID</label>
+        <input type="text" class="form-control" id="loan_id" name="loan_id" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Return</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Active Loans</h2>
+<table class="table table-striped">
+    <thead><tr><th>Loan ID</th><th>Book</th><th>Member</th><th>Borrowed At</th></tr></thead>
+    <tbody>
+    {% for loan in loans %}
+        <tr>
+            <td>{{ loan.loan_id }}</td>
+            <td>{{ loan.book_id }}</td>
+            <td>{{ loan.member_id }}</td>
+            <td>{{ loan.borrowed_at }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
